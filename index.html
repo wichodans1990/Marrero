@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marrero Productions — Producción · Representación · Medios Digitales</title>
+  <meta name="description" content="Marrero Productions: plataforma creativa de producción audiovisual, representación artística y medios digitales. Marrero Show, Marrero News y servicios de producción en Madrid.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/modals.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER / NAVEGACIÓN STICKY
+  ══════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+
+      <!-- Logo (imagen con fallback a texto) -->
+      <a href="#hero" class="logo-link" aria-label="Marrero Productions - Inicio">
+        <span class="logo-monogram" aria-hidden="true">MP</span>
+        <div class="logo-container">
+          <img
+            src="assets/logo.png"
+            alt="Marrero Productions"
+            class="logo-img"
+            onerror="this.remove(); this.nextElementSibling.style.display='flex';"
+          >
+          <div class="logo-text-fallback" style="display:none;">
+            <span class="logo-marrero">MARRERO</span>
+            <span class="logo-productions">PRODUCTIONS</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Navegación principal -->
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+
+          <li class="nav-item">
+            <a href="#hero" class="nav-link">Inicio</a>
+          </li>
+
+          <li class="nav-item has-dropdown">
+            <button class="nav-btn" aria-haspopup="true" aria-expanded="false">
+              Servicios <span class="nav-arrow">▾</span>
+            </button>
+            <ul class="dropdown" role="menu">
+              <li><a href="#serv-produccion" class="dropdown-link" role="menuitem">Producción Audiovisual</a></li>
+              <li><a href="#serv-fotografia" class="dropdown-link" role="menuitem">Fotografía</a></li>
+              <li><a href="#serv-representacion" class="dropdown-link" role="menuitem">Representación Artística</a></li>
+              <li><a href="#serv-shows" class="dropdown-link" role="menuitem">Organización de Shows</a></li>
+              <li><a href="#serv-marketing" class="dropdown-link" role="menuitem">Marketing &amp; Redes</a></li>
+              <li><a href="#serv-podcast" class="dropdown-link" role="menuitem">Podcast &amp; Contenido</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a href="#marca-show" class="nav-link">Marrero Show</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#marca-news" class="nav-link">Marrero News</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#artistas" class="nav-link">Artistas</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#portafolio" class="nav-link">Portafolio</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#nosotros" class="nav-link">Nosotros</a>
+          </li>
+
+          <li class="nav-item">
+            <a href="#contacto" class="nav-link nav-link-cta">Contacto</a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <!-- Botón menú hamburguesa (móvil) -->
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN HERO — CARRUSEL DINÁMICO
+  ══════════════════════════════════════ -->
+  <section class="hero-section" id="hero" aria-label="Portada principal">
+
+    <!-- Marca de agua del logotipo -->
+    <div class="hero-watermark" aria-hidden="true">MARRERO</div>
+
+    <!-- Carrusel (lógica en script.js, basada en indexIV.html) -->
+    <div class="carousel-wrapper" id="carousel">
+
+      <!-- Pantalla de carga inicial -->
+      <div class="loading-screen" id="loading">
+        <div class="loading-logo">
+          <span class="loading-marrero">MARRERO</span>
+          <span class="loading-productions">PRODUCTIONS</span>
+        </div>
+        <div class="spinner"></div>
+        <span class="loading-text">Cargando experiencia visual...</span>
+      </div>
+
+      <!-- Track de slides (poblado dinámicamente) -->
+      <div class="carousel-track" id="track" style="display:none;"></div>
+
+      <!-- Controles de navegación -->
+      <button class="arrow arrow-left"  id="btn-left"  aria-label="Slide anterior" onclick="mover(-1)" style="display:none;">&#8249;</button>
+      <button class="arrow arrow-right" id="btn-right" aria-label="Slide siguiente" onclick="mover(1)"  style="display:none;">&#8250;</button>
+
+      <!-- Barra de progreso -->
+      <div class="progress-bar" id="progress-bar" style="display:none;">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <!-- Indicadores de puntos -->
+      <div class="dots" id="dots" role="tablist" aria-label="Navegación de slides"></div>
+
+    </div>
+
+    <!-- Indicador de scroll -->
+    <div class="scroll-indicator" aria-hidden="true">
+      <span class="scroll-text">Descubre más</span>
+      <div class="scroll-arrow"></div>
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: QUÉ ES MARRERO PRODUCTIONS
+  ══════════════════════════════════════ -->
+  <section class="content-section section-dark" id="nosotros" aria-labelledby="nosotros-title">
+    <div class="section-inner layout-text-image">
+
+      <div class="section-text reveal-left">
+        <span class="section-eyebrow">01 — Quiénes Somos</span>
+        <h2 id="nosotros-title" class="section-title">
+          Más que producción,<br>
+          <em class="title-accent">una visión completa</em>
+        </h2>
+        <p class="section-body">
+          Marrero Productions es una plataforma creativa que une producción audiovisual,
+          representación artística y medios digitales bajo una misma visión: contar historias
+          que conectan con la gente y abrir puertas reales para el talento.
+        </p>
+        <p class="section-body">
+          Liderada por <strong>Juan Alberto Marrero</strong>, la marca nació para acompañar a
+          artistas, marcas y creadores en cada etapa de su proyecto: desde la idea hasta la
+          pantalla, desde el escenario hasta la entrevista.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span class="stat-number">+8</span>
+            <span class="stat-label">Años de experiencia</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+            <span class="stat-number">+25</span>
+            <span class="stat-label">Artistas representados</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+            <span class="stat-number">+150</span>
+            <span class="stat-label">Producciones realizadas</span>
+          </div>
+        </div>
+
+        <a href="#contacto" class="cta-btn">Habla con nosotros <span class="btn-arrow">→</span></a>
+      </div>
+
+      <div class="section-media reveal-right">
+        <div class="media-frame">
+          <div class="media-photo" role="img" aria-label="Foto de Juan Alberto Marrero, fundador de Marrero Productions">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&h=600&fit=crop" alt="Foto del fundador" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <p class="media-caption">Juan Alberto Marrero — Fundador &amp; Director Creativo</p>
+          <div class="media-accent-line"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: ECOSISTEMA DE SUBMARCAS
+  ══════════════════════════════════════ -->
+  <section class="content-section section-deeper ecosystem-section" id="ecosistema" aria-labelledby="ecosistema-title">
+    <div class="section-inner ecosystem-inner">
+
+      <div class="section-header-center reveal-left">
+        <span class="section-eyebrow">02 — Nuestro Ecosistema</span>
+        <h2 id="ecosistema-title" class="section-title">
+          Tres marcas,<br>
+          <em class="title-accent">una sola visión</em>
+        </h2>
+      </div>
+
+      <div class="ecosystem-grid">
+
+        <article class="ecosystem-card reveal-left" id="marca-show">
+          <div class="ecosystem-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+          <h3 class="ecosystem-name">MARRERO SHOW</h3>
+          <p class="ecosystem-desc">Entrevistas, entretenimiento y cultura</p>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-show">
+            Ver Show <span class="btn-arrow">▶</span>
+          </button>
+        </article>
+
+        <article class="ecosystem-card reveal-right" id="marca-news">
+          <div class="ecosystem-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h13v13a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M17 7h2a2 2 0 012 2v9a2 2 0 01-2 2"/><line x1="7" y1="8" x2="13" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="16" x2="11" y2="16"/></svg>
+          </div>
+          <h3 class="ecosystem-name">MARRERO NEWS</h3>
+          <p class="ecosystem-desc">Noticias, actualidad y análisis</p>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-news">
+            Ver News <span class="btn-arrow">▶</span>
+          </button>
+        </article>
+
+        <article class="ecosystem-card reveal-left" id="marca-productions">
+          <div class="ecosystem-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l2-4h3l-2 4z"/><path d="M8 8l2-4h3l-2 4z"/><path d="M13 8l2-4h3l-2 4z"/><rect x="3" y="8" width="18" height="13" rx="1"/></svg>
+          </div>
+          <h3 class="ecosystem-name">MARRERO PRODUCTIONS</h3>
+          <p class="ecosystem-desc">Producción y representación artística</p>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-productions">
+            Ver Servicios <span class="btn-arrow">▶</span>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: SERVICIOS (RESUMEN)
+  ══════════════════════════════════════ -->
+  <section class="content-section section-dark" id="servicios" aria-labelledby="servicios-title">
+    <div class="section-inner services-inner">
+
+      <div class="section-header-center reveal-left">
+        <span class="section-eyebrow">03 — Servicios</span>
+        <h2 id="servicios-title" class="section-title">
+          Un ecosistema completo<br>
+          <em class="title-accent">de servicios creativos</em>
+        </h2>
+        <p class="section-body section-body-center">
+          Seis disciplinas, un mismo estándar de calidad. Elige lo que necesitas o déjanos
+          diseñar un plan a medida para tu proyecto.
+        </p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card reveal-left" id="serv-produccion">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span>
+          <h3 class="service-title">Producción Audiovisual</h3>
+          <p class="service-desc">Videoclips, edición, eventos, podcast, reels y publicidad con calidad cinematográfica.</p>
+          <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Producción Audiovisual">Solicitar</button>
+        </article>
+
+        <article class="service-card reveal-right" id="serv-fotografia">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <h3 class="service-title">Fotografía</h3>
+          <p class="service-desc">Sesiones para artistas, eventos y marcas con dirección de arte profesional.</p>
+          <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Fotografía">Solicitar</button>
+        </article>
+
+        <article class="service-card reveal-left" id="serv-representacion">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+          <h3 class="service-title">Representación Artística</h3>
+          <p class="service-desc">Gestión de carrera para cantantes, músicos, humoristas e influencers.</p>
+          <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Representación Artística">Solicitar</button>
+        </article>
+
+        <article class="service-card reveal-right" id="serv-shows">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+          <h3 class="service-title">Organización de Shows</h3>
+          <p class="service-desc">Eventos, espectáculos en vivo y presentadores para cualquier ocasión.</p>
+          <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Organización de Shows">Solicitar</button>
+        </article>
+
+        <article class="service-card reveal-left" id="serv-marketing">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11v2a2 2 0 002 2h1l3 4v-4h1l7 3V6l-7 3H6a2 2 0 00-2 2z"/><path d="M19 9a3 3 0 010 6"/></svg></span>
+          <h3 class="service-title">Marketing &amp; Redes</h3>
+          <p class="service-desc">Gestión, promoción y crecimiento de tu presencia digital.</p>
+          <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Marketing y Redes">Solicitar</button>
+        </article>
+
+        <article class="service-card reveal-right" id="serv-podcast">
+          <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 13v-1a8 8 0 0116 0v1"/><rect x="2" y="13" width="4" height="6" rx="1"/><rect x="18" y="13" width="4" height="6" rx="1"/></svg></span>
+          <h3 class="service-title">Podcast &amp; Contenido Digital</h3>
+          <p class="service-desc">Producción, edición y distribución de contenido en audio y vídeo.</p>
+          <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Podcast y Contenido Digital">Solicitar</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: ARTISTAS / TALENTOS
+  ══════════════════════════════════════ -->
+  <section class="content-section section-deeper" id="artistas" aria-labelledby="artistas-title">
+    <div class="section-inner talent-inner">
+
+      <div class="section-header-center reveal-left">
+        <span class="section-eyebrow">04 — Talentos</span>
+        <h2 id="artistas-title" class="section-title">
+          Nuestros<br>
+          <em class="title-accent">Talentos</em>
+        </h2>
+        <p class="section-body section-body-center">
+          Representamos a artistas en distintas disciplinas, acompañándolos en cada paso
+          de su carrera.
+        </p>
+      </div>
+
+      <div class="talent-row" role="list" aria-label="Listado de artistas representados">
+
+        <article class="talent-card" role="listitem">
+          <div class="talent-photo" role="img" aria-label="Foto de artista representado">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=300&h=300&fit=crop" alt="Foto de artista" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="talent-name">Nombre del Artista</h3>
+          <span class="talent-category">Cantante</span>
+          <div class="talent-actions">
+            <a href="#" class="cta-btn-sm cta-btn-outline-sm">Ver perfil</a>
+            <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Contratar artista">Contratar</button>
+          </div>
+        </article>
+
+        <article class="talent-card" role="listitem">
+          <div class="talent-photo" role="img" aria-label="Foto de artista representado">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop" alt="Foto de artista" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="talent-name">Nombre del Artista</h3>
+          <span class="talent-category">Músico</span>
+          <div class="talent-actions">
+            <a href="#" class="cta-btn-sm cta-btn-outline-sm">Ver perfil</a>
+            <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Contratar artista">Contratar</button>
+          </div>
+        </article>
+
+        <article class="talent-card" role="listitem">
+          <div class="talent-photo" role="img" aria-label="Foto de artista representado">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=300&h=300&fit=crop" alt="Foto de artista" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="talent-name">Nombre del Artista</h3>
+          <span class="talent-category">Humorista</span>
+          <div class="talent-actions">
+            <a href="#" class="cta-btn-sm cta-btn-outline-sm">Ver perfil</a>
+            <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Contratar artista">Contratar</button>
+          </div>
+        </article>
+
+        <article class="talent-card" role="listitem">
+          <div class="talent-photo" role="img" aria-label="Foto de artista representado">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&h=300&fit=crop" alt="Foto de artista" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="talent-name">Nombre del Artista</h3>
+          <span class="talent-category">Influencer</span>
+          <div class="talent-actions">
+            <a href="#" class="cta-btn-sm cta-btn-outline-sm">Ver perfil</a>
+            <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Contratar artista">Contratar</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="talent-cta">
+        <a href="pages/artistas.html" class="cta-btn">Ver todos los talentos <span class="btn-arrow">→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: PORTAFOLIO (PREVIEW DESDE GOOGLE DRIVE)
+  ══════════════════════════════════════ -->
+  <section class="content-section section-dark" id="portafolio" aria-labelledby="portafolio-title">
+    <div class="section-inner portfolio-inner">
+
+      <div class="section-header-center reveal-left">
+        <span class="section-eyebrow">05 — Portafolio</span>
+        <h2 id="portafolio-title" class="section-title">
+          Historias que<br>
+          <em class="title-accent">hablan por sí solas</em>
+        </h2>
+      </div>
+
+      <div class="portfolio-filters" role="tablist" aria-label="Filtrar portafolio por categoría">
+        <button class="filter-btn is-active" type="button" data-filter="todos" role="tab" aria-selected="true">Todos</button>
+        <button class="filter-btn" type="button" data-filter="videoclips" role="tab" aria-selected="false">Videoclips</button>
+        <button class="filter-btn" type="button" data-filter="entrevistas" role="tab" aria-selected="false">Entrevistas</button>
+        <button class="filter-btn" type="button" data-filter="eventos" role="tab" aria-selected="false">Eventos</button>
+        <button class="filter-btn" type="button" data-filter="fotografia" role="tab" aria-selected="false">Fotografía</button>
+        <button class="filter-btn" type="button" data-filter="podcast" role="tab" aria-selected="false">Podcast</button>
+      </div>
+
+      <!-- Poblado dinámicamente desde Google Drive (drive-gallery.js) -->
+      <div class="portfolio-grid" id="portfolio-drive-grid" data-drive-source="portafolio" aria-live="polite">
+        <div class="portfolio-item" role="img" aria-label="Sesión fotográfica de artista" data-type="image" data-src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600&h=900&fit=crop">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=340&fit=crop" alt="Sesión fotográfica de artista" loading="lazy">
+          <div class="portfolio-item-overlay">
+            <span>Sesión fotográfica</span>
+          </div>
+        </div>
+        <div class="portfolio-item" role="img" aria-label="Video de evento en vivo" data-type="video" data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4">
+          <video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" muted loop autoplay playsinline preload="metadata"></video>
+          <div class="portfolio-item-overlay">
+            <span class="portfolio-play">▶</span>
+            <span>Evento en vivo</span>
+          </div>
+        </div>
+        <div class="portfolio-item" role="img" aria-label="Cobertura de entrevista" data-type="image" data-src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1600&h=900&fit=crop">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&h=340&fit=crop" alt="Cobertura de entrevista" loading="lazy">
+          <div class="portfolio-item-overlay">
+            <span>Entrevista</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="portfolio-cta">
+        <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-portafolio">
+          Ver portafolio completo <span class="btn-arrow">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: TESTIMONIOS
+  ══════════════════════════════════════ -->
+  <section class="content-section section-deeper" id="testimonios" aria-labelledby="testimonios-title">
+    <div class="section-inner testimonials-inner">
+
+      <div class="section-header-center reveal-left">
+        <h2 id="testimonios-title" class="section-title">
+          La voz de quienes<br>
+          <em class="title-accent">confían en nosotros</em>
+        </h2>
+      </div>
+
+      <div class="testimonial-carousel" role="region" aria-label="Testimonios de clientes" aria-roledescription="carrusel">
+
+        <div class="testimonial-track" id="testimonial-track">
+
+          <figure class="testimonial-slide is-active">
+            <div class="testimonial-photo" role="img" aria-label="Foto de cliente">
+              <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop" alt="Foto de cliente" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <blockquote class="testimonial-quote">
+              "Marrero Productions transformó la imagen de mi marca. Profesionalidad y
+              creatividad en cada entrega."
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="testimonial-name">Nombre del Cliente</span>
+              <span class="testimonial-role">Marca / Negocio</span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide">
+            <div class="testimonial-photo" role="img" aria-label="Foto de cliente">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200&h=200&fit=crop" alt="Foto de cliente" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <blockquote class="testimonial-quote">
+              "Gracias a su equipo de representación conseguí los espacios que llevaba años
+              buscando. Recomendados al cien por cien."
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="testimonial-name">Nombre del Artista</span>
+              <span class="testimonial-role">Artista representado</span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-slide">
+            <div class="testimonial-photo" role="img" aria-label="Foto de cliente">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop" alt="Foto de cliente" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <blockquote class="testimonial-quote">
+              "La entrevista en Marrero Show nos dio una visibilidad que no esperábamos.
+              Equipo cercano y muy profesional."
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="testimonial-name">Nombre del Invitado</span>
+              <span class="testimonial-role">Invitado, Marrero Show</span>
+            </figcaption>
+          </figure>
+
+        </div>
+
+        <div class="dots testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Navegación de testimonios"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: APARECE EN MARRERO (CTA ESPECIAL)
+  ══════════════════════════════════════ -->
+  <section class="content-section cta-special-section" id="aparece" aria-labelledby="aparece-title">
+    <div class="section-inner appear-inner">
+
+      <div class="section-header-center reveal-left">
+        <span class="section-eyebrow">Únete a la familia Marrero</span>
+        <h2 id="aparece-title" class="section-title">
+          ¿Quieres aparecer<br>
+          <em class="title-accent">en Marrero?</em>
+        </h2>
+      </div>
+
+      <div class="appear-grid">
+
+        <button class="appear-option modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Solicitud de entrevista">
+          <span class="appear-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg></span>
+          <span class="appear-label">Quiero una entrevista</span>
+        </button>
+
+        <button class="appear-option modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Promoción de negocio">
+          <span class="appear-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11v2a2 2 0 002 2h1l3 4v-4h1l7 3V6l-7 3H6a2 2 0 00-2 2z"/><path d="M19 9a3 3 0 010 6"/></svg></span>
+          <span class="appear-label">Promocionar mi negocio</span>
+        </button>
+
+        <button class="appear-option modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Contratación de artistas">
+          <span class="appear-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+          <span class="appear-label">Contratar artistas</span>
+        </button>
+
+        <button class="appear-option modal-trigger" type="button" data-modal-target="modal-contacto" data-subject="Aparecer en Marrero News">
+          <span class="appear-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h13v13a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M17 7h2a2 2 0 012 2v9a2 2 0 01-2 2"/><line x1="7" y1="8" x2="13" y2="8"/><line x1="7" y1="12" x2="13" y2="12"/><line x1="7" y1="16" x2="11" y2="16"/></svg></span>
+          <span class="appear-label">Aparecer en Marrero News</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN: CONTACTO
+  ══════════════════════════════════════ -->
+  <section class="content-section section-dark" id="contacto" aria-labelledby="contacto-title">
+    <div class="section-inner contact-inner">
+
+      <div class="contact-form-col reveal-left">
+        <span class="section-eyebrow">Contacto</span>
+        <h2 id="contacto-title" class="section-title">
+          Hablemos de<br>
+          <em class="title-accent">tu proyecto</em>
+        </h2>
+
+        <form class="contact-form" id="contact-form" aria-label="Formulario de contacto">
+
+          <div class="form-row">
+            <label for="cf-nombre">Nombre</label>
+            <input type="text" id="cf-nombre" name="nombre" autocomplete="name" required>
+          </div>
+
+          <div class="form-row">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-row">
+            <label for="cf-whatsapp">WhatsApp</label>
+            <input type="tel" id="cf-whatsapp" name="whatsapp" autocomplete="tel">
+          </div>
+
+          <div class="form-row">
+            <label for="cf-asunto">Asunto</label>
+            <select id="cf-asunto" name="asunto" required>
+              <option value="">Selecciona una opción</option>
+              <option value="Información general">Información general</option>
+              <option value="Solicitar servicio">Solicitar un servicio</option>
+              <option value="Entrevista">Solicitud de entrevista</option>
+              <option value="Promoción de negocio">Promoción de negocio</option>
+              <option value="Contratación de artistas">Contratación de artistas</option>
+              <option value="Aparecer en Marrero News">Aparecer en Marrero News</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="cf-mensaje">Mensaje</label>
+            <textarea id="cf-mensaje" name="mensaje" rows="4" required></textarea>
+          </div>
+
+          <button type="submit" class="cta-btn cta-btn-primary">Enviar mensaje <span class="btn-arrow">→</span></button>
+
+        </form>
+      </div>
+
+      <div class="contact-info-col reveal-right">
+
+        <div class="contact-quick-actions">
+          <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="cta-btn cta-btn-outline">WhatsApp directo</a>
+          <a href="mailto:info@marreroproductions.com" class="cta-btn cta-btn-outline">Enviar email</a>
+        </div>
+
+        <address class="contact-address">
+          <p>
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Madrid, España
+          </p>
+          <p>
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            info@marreroproductions.com
+          </p>
+        </address>
+
+        <div class="contact-socials">
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.5a4 4 0 104 4V2.5a5.5 5.5 0 005.5 5.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER PROFESIONAL
+  ══════════════════════════════════════ -->
+  <footer class="site-footer" id="footer">
+
+    <div class="footer-top">
+      <div class="footer-inner">
+
+        <!-- Columna 1: Brand -->
+        <div class="footer-col footer-brand">
+          <div class="footer-logo">
+            <span class="footer-logo-marrero">MARRERO</span>
+            <span class="footer-logo-productions">PRODUCTIONS</span>
+          </div>
+          <p class="footer-tagline">
+            Producción · Representación · Medios Digitales.<br>
+            Creamos contenido, impulsamos artistas y conectamos historias.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.5a4 4 0 104 4V2.5a5.5 5.5 0 005.5 5.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna 2: Servicios -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="#serv-produccion">Producción Audiovisual</a></li>
+            <li><a href="#serv-fotografia">Fotografía</a></li>
+            <li><a href="#serv-representacion">Representación Artística</a></li>
+            <li><a href="#serv-shows">Organización de Shows</a></li>
+            <li><a href="#serv-marketing">Marketing &amp; Redes</a></li>
+            <li><a href="#serv-podcast">Podcast &amp; Contenido</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Marrero -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Marrero</h3>
+          <ul class="footer-links">
+            <li><a href="#marca-show">Marrero Show</a></li>
+            <li><a href="#marca-news">Marrero News</a></li>
+            <li><a href="#artistas">Talentos</a></li>
+            <li><a href="#portafolio">Portafolio</a></li>
+            <li><a href="#nosotros">Quiénes somos</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Contacto -->
+        <div class="footer-col">
+          <h3 class="footer-heading">Contacto</h3>
+          <address class="footer-contact">
+            <p>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Madrid, España
+            </p>
+            <p>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              +34 600 000 000
+            </p>
+            <p>
+              <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              info@marreroproductions.com
+            </p>
+          </address>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer bottom bar -->
+    <div class="footer-bottom">
+      <div class="footer-inner footer-bottom-inner">
+        <p class="footer-copy">
+          &copy; <span id="year"></span> Marrero Productions. Todos los derechos reservados.
+        </p>
+        <div class="footer-legal">
+          <a href="#">Aviso Legal</a>
+          <span class="divider-dot">·</span>
+          <a href="#">Política de Privacidad</a>
+          <span class="divider-dot">·</span>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       BOTÓN FLOTANTE DE WHATSAPP
+  ══════════════════════════════════════ -->
+  <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A8 8 0 003.9 16.2L3 21l4.9-1a8 8 0 008.7-1A8 8 0 0017.6 6.3zM12 18.5a6.4 6.4 0 01-3.3-.9l-.2-.1-2.5.6.6-2.4-.2-.3a6.5 6.5 0 113.6 3.1zm3.6-4.9c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.2-.4.1-1.1-.4-1.8-1.1-2.4-2.1-.1-.2 0-.3.1-.4l.5-.6c.1-.1.1-.3 0-.4l-.5-1.3c-.1-.3-.3-.3-.4-.3h-.4c-.1 0-.3 0-.5.2-.2.2-.7.7-.7 1.6 0 .9.6 1.8.7 1.9.1.1 1.4 2.2 3.4 3 2 .8 2 .5 2.4.5.3 0 1-.4 1.2-.8.2-.4.2-.7.1-.8z"/></svg>
+  </a>
+
+  <!-- ══════════════════════════════════════
+       MODALES
+  ══════════════════════════════════════ -->
+
+  <!-- Modal: Marrero Show -->
+  <div class="modal-overlay" id="modal-show" role="dialog" aria-modal="true" aria-labelledby="modal-show-title" hidden>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <span class="section-eyebrow">Submarca</span>
+      <h3 id="modal-show-title" class="modal-title">MARRERO SHOW</h3>
+      <p class="modal-body">
+        Entrevistas, entretenimiento y cultura. El espacio de Marrero Productions dedicado a
+        dar voz a artistas, marcas y personajes de actualidad.
+      </p>
+      <a href="pages/marrero-show.html" class="cta-btn">Ver página completa <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- Modal: Marrero News -->
+  <div class="modal-overlay" id="modal-news" role="dialog" aria-modal="true" aria-labelledby="modal-news-title" hidden>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <span class="section-eyebrow">Submarca</span>
+      <h3 id="modal-news-title" class="modal-title">MARRERO NEWS</h3>
+      <p class="modal-body">
+        Noticias, actualidad y análisis con el sello de calidad de Marrero Productions.
+      </p>
+      <a href="pages/marrero-news.html" class="cta-btn">Ver página completa <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- Modal: Marrero Productions (servicios) -->
+  <div class="modal-overlay" id="modal-productions" role="dialog" aria-modal="true" aria-labelledby="modal-productions-title" hidden>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <span class="section-eyebrow">Submarca</span>
+      <h3 id="modal-productions-title" class="modal-title">MARRERO PRODUCTIONS</h3>
+      <p class="modal-body">
+        Producción audiovisual y representación artística integral, de principio a fin.
+      </p>
+      <a href="#servicios" class="cta-btn" data-modal-close>Ver servicios completos <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+
+  <!-- Modal: Portafolio completo -->
+  <div class="modal-overlay modal-overlay-lg" id="modal-portafolio" role="dialog" aria-modal="true" aria-labelledby="modal-portafolio-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <h3 id="modal-portafolio-title" class="modal-title">Portafolio Completo</h3>
+      <iframe class="modal-iframe" src="pages/portafolio.html" title="Portafolio completo de Marrero Productions" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <!-- Modal: Lightbox de portafolio (fotos/videos ampliados al 80% de la pantalla) -->
+  <div class="modal-overlay" id="modal-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <div class="modal-content modal-content-lightbox">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div id="lightbox-media" class="lightbox-media"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Contacto genérico (usado por CTAs de toda la página) -->
+  <div class="modal-overlay" id="modal-contacto" role="dialog" aria-modal="true" aria-labelledby="modal-contacto-title" hidden>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <span class="section-eyebrow">Contacto rápido</span>
+      <h3 id="modal-contacto-title" class="modal-title">Cuéntanos qué necesitas</h3>
+
+      <form class="contact-form modal-form" id="modal-contact-form" aria-label="Formulario de contacto rápido">
+
+        <div class="form-row">
+          <label for="mf-nombre">Nombre</label>
+          <input type="text" id="mf-nombre" name="nombre" autocomplete="name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="mf-email">Email</label>
+          <input type="email" id="mf-email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="form-row">
+          <label for="mf-asunto">Asunto</label>
+          <input type="text" id="mf-asunto" name="asunto" data-subject-field readonly>
+        </div>
+
+        <div class="form-row">
+          <label for="mf-mensaje">Mensaje</label>
+          <textarea id="mf-mensaje" name="mensaje" rows="3" required></textarea>
+        </div>
+
+        <button type="submit" class="cta-btn cta-btn-primary">Enviar <span class="btn-arrow">→</span></button>
+
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="js/drive-gallery.js"></script>
+  <script src="js/modals.js"></script>
+</body>
+</html>
