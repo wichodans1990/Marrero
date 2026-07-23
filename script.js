@@ -24,7 +24,9 @@ const API_KEY = "AIzaSyDfnETV2SHde32Tp8eqxP-i6SwCZHXrnT0";
  *   - Copia el ID de la URL: drive.google.com/drive/folders/[ESTE_ES_EL_ID]
  *   - La carpeta DEBE estar compartida como "Cualquier persona con el enlace puede ver"
  */
-const FOLDER_ID = "1w69brE4h0L-RYUGCgbBc1rW-uU8hVos9";
+const FOLDER_ID = "1jim4Ea8BsUbMSaYVXMxd_jRw2tQaNSzZ";
+
+/** 1w69brE4h0L-RYUGCgbBc1rW-uU8hVos9 */
 
 /**
  * INTERVALO: Milisegundos entre slides (los videos pausan el autoplay
