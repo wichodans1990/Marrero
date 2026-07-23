@@ -1,0 +1,462 @@
+/* ══════════════════════════════════════════════════════════════
+   MARRERO PRODUCTIONS — MODALS.CSS
+   Estilos de los componentes usados en las páginas secundarias
+   (pages/servicios.html, artistas.html, portafolio.html) y en los
+   modales que muestran su contenido embebido (artista, servicio).
+   Reutiliza variables y clases ya definidas en styles.css
+   (--gold, --red, --dark-1/2, .cta-btn, .contact-form, .form-row,
+   .modal-overlay, .modal-content, .portfolio-grid, .portfolio-item…)
+══════════════════════════════════════════════════════════════ */
+
+/* ── Breadcrumb ── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  color: var(--gold);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.breadcrumb a:hover { color: var(--gold-light); }
+
+.breadcrumb-sep { color: rgba(212, 175, 55, 0.4); }
+
+.breadcrumb-current { color: var(--off-white); }
+
+/* ── Hero pequeño de páginas secundarias (300px) ── */
+.hero-small {
+  position: relative;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--header-h) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.85)),
+    radial-gradient(circle at 15% 20%, rgba(212,175,55,0.12), transparent 55%);
+  background-color: var(--black);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.hero-small-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-small-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+.hero-small-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+/* ── Bloques de servicio (alternado imagen / texto) ── */
+.service-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.service-detail:last-child { border-bottom: none; }
+
+.service-detail.reverse .service-detail-media { order: 2; }
+.service-detail.reverse .service-detail-text   { order: 1; }
+
+.service-detail-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+}
+
+.service-detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9) contrast(1.05);
+}
+
+.service-detail-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.service-detail-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.service-detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--white);
+}
+
+.service-detail-desc {
+  font-family: var(--font-body);
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 52ch;
+}
+
+.sub-service-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0.4rem 0;
+  padding: 0;
+}
+
+.sub-service-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--off-white);
+}
+
+.sub-service-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.price-tag {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid rgba(192, 57, 43, 0.4);
+  border-radius: var(--radius);
+  padding: 0.4rem 0.9rem;
+}
+
+.service-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.4rem;
+}
+
+.btn-whatsapp,
+.btn-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.75rem 1.4rem;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #06210f;
+}
+
+.btn-whatsapp:hover { transform: translateY(-2px); }
+
+.btn-email {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+}
+
+.btn-email:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+
+.btn-whatsapp svg,
+.btn-email svg { width: 16px; height: 16px; }
+
+/* ── Mini galería (sección Fotografía) ── */
+.mini-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.mini-gallery-item {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mini-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.mini-gallery-item:hover img { transform: scale(1.08); }
+
+/* ── Proceso de representación (1 → 2 → 3 → 4) ── */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+  margin: 1rem 0;
+}
+
+.process-step {
+  text-align: center;
+  padding: 1.4rem 1rem;
+  background: rgba(212, 175, 55, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: var(--radius);
+}
+
+.process-step-number {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.process-step-label {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--off-white);
+}
+
+/* ── Grid de artistas (pages/artistas.html) ── */
+.artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.75rem;
+}
+
+.artist-card {
+  background: #0d0d0d;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.artist-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.artist-photo {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--dark-1);
+}
+
+.artist-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.artist-info {
+  padding: 1.25rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.artist-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.artist-category {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.artist-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0.6rem;
+}
+
+.artist-tag {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--muted);
+  border: 1px solid rgba(245, 240, 232, 0.15);
+  border-radius: 100px;
+  padding: 0.2rem 0.65rem;
+}
+
+.artist-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.artist-actions .cta-btn-sm {
+  flex: 1;
+  text-align: center;
+}
+
+/* ── Contenido del modal de perfil de artista ── */
+.artist-modal-content {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+}
+
+.artist-modal-photo {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.artist-modal-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.artist-modal-bio {
+  font-family: var(--font-body);
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0.6rem 0 1rem;
+}
+
+.artist-modal-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+.artist-modal-gallery img,
+.artist-modal-gallery video {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.artist-modal-socials {
+  display: flex;
+  gap: 0.7rem;
+  margin: 0.8rem 0;
+}
+
+/* ── Sección "¿Eres artista y quieres unirte?" ── */
+.join-section {
+  background: var(--dark-1);
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+/* ── Filtros y grid del portafolio (hero de la página) ── */
+.portfolio-filters-sticky {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 50;
+  background: rgba(5, 5, 5, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+}
+
+/* ── Navegación prev/next del lightbox ── */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--gold);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  z-index: 5;
+}
+
+.lightbox-nav:hover { background: var(--gold); color: var(--black); }
+
+.lightbox-prev { left: 1rem; }
+.lightbox-next { right: 1rem; }
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--off-white);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .service-detail { grid-template-columns: 1fr; }
+  .service-detail.reverse .service-detail-media,
+  .service-detail.reverse .service-detail-text { order: initial; }
+  .process-steps { grid-template-columns: repeat(2, 1fr); }
+  .mini-gallery { grid-template-columns: repeat(2, 1fr); }
+  .artist-modal-content { grid-template-columns: 1fr; }
+  .artist-modal-gallery { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .sub-service-list { grid-template-columns: 1fr 1fr; }
+  .hero-small { height: 240px; }
+}

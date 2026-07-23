@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros Talentos — Marrero Productions</title>
+  <meta name="description" content="Conoce a los artistas representados por Marrero Productions: cantantes, músicos, humoristas e influencers. ¿Eres artista? Únete a la familia Marrero.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/modals.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="site-header scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="../index.html#hero" class="logo-link" aria-label="Marrero Productions - Inicio">
+        <span class="logo-monogram" aria-hidden="true">MP</span>
+        <div class="logo-container">
+          <img src="../assets/logo.png" alt="Marrero Productions" class="logo-img"
+               onerror="this.remove(); this.nextElementSibling.style.display='flex';">
+          <div class="logo-text-fallback" style="display:none;">
+            <span class="logo-marrero">MARRERO</span>
+            <span class="logo-productions">PRODUCTIONS</span>
+          </div>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="../index.html#hero" class="nav-link">Inicio</a></li>
+          <li class="nav-item"><a href="servicios.html" class="nav-link">Servicios</a></li>
+          <li class="nav-item"><a href="../index.html#marca-show" class="nav-link">Marrero Show</a></li>
+          <li class="nav-item"><a href="../index.html#marca-news" class="nav-link">Marrero News</a></li>
+          <li class="nav-item"><a href="artistas.html" class="nav-link nav-link-cta">Artistas</a></li>
+          <li class="nav-item"><a href="portafolio.html" class="nav-link">Portafolio</a></li>
+          <li class="nav-item"><a href="../index.html#contacto" class="nav-link nav-link-cta">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO PEQUEÑO
+  ══════════════════════════════════════ -->
+  <section class="hero-small">
+    <div class="hero-small-inner">
+      <nav class="breadcrumb" aria-label="Miga de pan">
+        <a href="../index.html#hero">Inicio</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Talentos</span>
+      </nav>
+      <h1 class="hero-small-title">Nuestros Talentos</h1>
+      <p class="hero-small-subtitle">Artistas que acompañamos en cada paso de su carrera</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       GRID DE ARTISTAS
+  ══════════════════════════════════════ -->
+  <section class="content-section section-dark">
+    <div class="section-inner">
+      <div class="artist-grid" id="artist-grid">
+
+        <!-- Artista 1 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Cantante</span>
+            <div class="artist-tags"><span class="artist-tag">Pop</span><span class="artist-tag">Urbano</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-1">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 2 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Músico</span>
+            <div class="artist-tags"><span class="artist-tag">Guitarra</span><span class="artist-tag">Acústico</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-2">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 3 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Humorista</span>
+            <div class="artist-tags"><span class="artist-tag">Stand-up</span><span class="artist-tag">Improvisación</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-3">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 4 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Influencer</span>
+            <div class="artist-tags"><span class="artist-tag">Lifestyle</span><span class="artist-tag">Moda</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-4">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 5 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Cantante</span>
+            <div class="artist-tags"><span class="artist-tag">R&amp;B</span><span class="artist-tag">Soul</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-5">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 6 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Músico</span>
+            <div class="artist-tags"><span class="artist-tag">Percusión</span><span class="artist-tag">Fusión</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-6">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 7 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Humorista</span>
+            <div class="artist-tags"><span class="artist-tag">Sketch</span><span class="artist-tag">Redes</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-7">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Artista 8 -->
+        <article class="artist-card anim-card">
+          <div class="artist-photo">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=400&fit=crop" alt="Foto de artista">
+          </div>
+          <div class="artist-info">
+            <h3 class="artist-name">Nombre del Artista</h3>
+            <span class="artist-category">Influencer</span>
+            <div class="artist-tags"><span class="artist-tag">Gaming</span><span class="artist-tag">Tech</span></div>
+            <div class="artist-actions">
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-artista-8">Ver perfil completo</button>
+              <button class="cta-btn-sm modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar artista">Contratar</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       ¿ERES ARTISTA Y QUIERES UNIRTE?
+  ══════════════════════════════════════ -->
+  <section class="content-section join-section" id="unete">
+    <div class="section-inner contact-form-col" style="max-width:640px; margin:0 auto;">
+      <div class="section-header-center reveal-left">
+        <span class="section-eyebrow">Únete a la familia Marrero</span>
+        <h2 class="section-title">¿Eres artista y<br><em class="title-accent">quieres unirte?</em></h2>
+        <p class="section-body section-body-center">
+          Cuéntanos sobre ti. Revisamos cada solicitud y te contactamos si encajas con
+          el ecosistema Marrero.
+        </p>
+      </div>
+
+      <form class="contact-form" id="join-form">
+        <div class="form-row">
+          <label for="jf-nombre">Nombre</label>
+          <input type="text" id="jf-nombre" name="nombre" required>
+        </div>
+        <div class="form-row">
+          <label for="jf-categoria">Categoría</label>
+          <select id="jf-categoria" name="categoria" required>
+            <option value="">Selecciona una opción</option>
+            <option value="cantante">Cantante</option>
+            <option value="musico">Músico</option>
+            <option value="humorista">Humorista</option>
+            <option value="influencer">Influencer</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="jf-redes">Redes sociales</label>
+          <input type="text" id="jf-redes" name="redes" placeholder="@usuario en Instagram / TikTok">
+        </div>
+        <div class="form-row">
+          <label for="jf-demo">Demo / link</label>
+          <input type="url" id="jf-demo" name="demo" placeholder="Enlace a tu material">
+        </div>
+        <div class="form-row">
+          <label for="jf-mensaje">Mensaje</label>
+          <textarea id="jf-mensaje" name="mensaje" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="cta-btn cta-btn-primary">Enviar solicitud <span class="btn-arrow">→</span></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-inner">
+        <div class="footer-col footer-brand">
+          <div class="footer-logo">
+            <span class="footer-logo-marrero">MARRERO</span>
+            <span class="footer-logo-productions">PRODUCTIONS</span>
+          </div>
+          <p class="footer-tagline">
+            Producción · Representación · Medios Digitales.<br>
+            Creamos contenido, impulsamos artistas y conectamos historias.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="servicios.html#serv-produccion">Producción Audiovisual</a></li>
+            <li><a href="servicios.html#serv-representacion">Representación Artística</a></li>
+            <li><a href="servicios.html#serv-shows">Organización de Shows</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Marrero</h3>
+          <ul class="footer-links">
+            <li><a href="artistas.html">Talentos</a></li>
+            <li><a href="portafolio.html">Portafolio</a></li>
+            <li><a href="../index.html#nosotros">Quiénes somos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Contacto</h3>
+          <address class="footer-contact">
+            <p>Madrid, España</p>
+            <p>+34 600 000 000</p>
+            <p>info@marreroproductions.com</p>
+          </address>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-inner footer-bottom-inner">
+        <p class="footer-copy">&copy; <span id="year"></span> Marrero Productions. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A8 8 0 003.9 16.2L3 21l4.9-1a8 8 0 008.7-1A8 8 0 0017.6 6.3zM12 18.5a6.4 6.4 0 01-3.3-.9l-.2-.1-2.5.6.6-2.4-.2-.3a6.5 6.5 0 113.6 3.1zm3.6-4.9c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.2-.4.1-1.1-.4-1.8-1.1-2.4-2.1-.1-.2 0-.3.1-.4l.5-.6c.1-.1.1-.3 0-.4l-.5-1.3c-.1-.3-.3-.3-.4-.3h-.4c-.1 0-.3 0-.5.2-.2.2-.7.7-.7 1.6 0 .9.6 1.8.7 1.9.1.1 1.4 2.2 3.4 3 2 .8 2 .5 2.4.5.3 0 1-.4 1.2-.8.2-.4.2-.7.1-.8z"/></svg>
+  </a>
+
+  <!-- ══════════════════════════════════════
+       MODALES DE PERFIL DE ARTISTA (1-8)
+  ══════════════════════════════════════ -->
+
+  <div class="modal-overlay" id="modal-artista-1" role="dialog" aria-modal="true" aria-labelledby="ma1-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma1-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Cantante — Pop / Urbano</span>
+          <p class="artist-modal-bio">
+            Con más de una década de trayectoria, combina pop y sonidos urbanos en
+            directos que llenan salas y festivales. Representado por Marrero
+            Productions desde 2022.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=300&h=300&fit=crop" alt="Galería 2" loading="lazy">
+            <video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" muted loop autoplay playsinline></video>
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg></a>
+            <a href="#" class="social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="22" height="14" rx="3"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-2" role="dialog" aria-modal="true" aria-labelledby="ma2-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma2-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Músico — Guitarra / Acústico</span>
+          <p class="artist-modal-bio">
+            Multiinstrumentista especializado en sonidos acústicos, colabora
+            habitualmente con otros artistas del catálogo Marrero en sesiones en vivo.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300&h=300&fit=crop" alt="Galería 2" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-3" role="dialog" aria-modal="true" aria-labelledby="ma3-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma3-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Humorista — Stand-up / Improvisación</span>
+          <p class="artist-modal-bio">
+            Referente del stand-up en clubes y teatros, con un estilo cercano y
+            observacional que conecta con públicos de todas las edades.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.5a4 4 0 104 4V2.5a5.5 5.5 0 005.5 5.5"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-4" role="dialog" aria-modal="true" aria-labelledby="ma4-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma4-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Influencer — Lifestyle / Moda</span>
+          <p class="artist-modal-bio">
+            Creador de contenido de estilo de vida y moda, con una comunidad activa
+            que confía en sus recomendaciones de marca.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-5" role="dialog" aria-modal="true" aria-labelledby="ma5-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma5-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Cantante — R&amp;B / Soul</span>
+          <p class="artist-modal-bio">
+            Voz reconocida en el circuito de R&amp;B y soul local, con un directo
+            íntimo acompañado de banda en vivo.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1470019693664-1d202d2c0907?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="22" height="14" rx="3"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-6" role="dialog" aria-modal="true" aria-labelledby="ma6-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma6-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Músico — Percusión / Fusión</span>
+          <p class="artist-modal-bio">
+            Percusionista de formación clásica que fusiona ritmos latinos con
+            producción electrónica moderna.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-7" role="dialog" aria-modal="true" aria-labelledby="ma7-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma7-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Humorista — Sketch / Redes</span>
+          <p class="artist-modal-bio">
+            Creador de sketches virales con millones de reproducciones, ahora
+            también en formato de show en vivo.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12.5a4 4 0 104 4V2.5a5.5 5.5 0 005.5 5.5"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-artista-8" role="dialog" aria-modal="true" aria-labelledby="ma8-title" hidden>
+    <div class="modal-content modal-content-lg">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <div class="artist-modal-content">
+        <div class="artist-modal-photo"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&h=500&fit=crop" alt="Foto de artista"></div>
+        <div>
+          <h3 id="ma8-title" class="modal-title">Nombre del Artista</h3>
+          <span class="artist-category">Influencer — Gaming / Tech</span>
+          <p class="artist-modal-bio">
+            Creador especializado en contenido de videojuegos y tecnología, con
+            colaboraciones activas con marcas del sector.
+          </p>
+          <div class="artist-modal-gallery">
+            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=300&h=300&fit=crop" alt="Galería 1" loading="lazy">
+          </div>
+          <div class="artist-modal-socials">
+            <a href="#" class="social-link" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="22" height="14" rx="3"/><polygon points="9.75 15.02 15.5 12 9.75 8.98"/></svg></a>
+          </div>
+          <button class="cta-btn modal-trigger" type="button" data-modal-target="modal-contacto-artista" data-subject="Contratar a Nombre del Artista">Contratar a este artista</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Contratación de artista (genérico, reutilizado por los 8 perfiles) -->
+  <div class="modal-overlay" id="modal-contacto-artista" role="dialog" aria-modal="true" aria-labelledby="mca-title" hidden>
+    <div class="modal-content">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <h3 id="mca-title" class="modal-title">Contratar artista</h3>
+      <form class="contact-form modal-form">
+        <div class="form-row">
+          <label for="mca-nombre">Nombre</label>
+          <input type="text" id="mca-nombre" name="nombre" required>
+        </div>
+        <div class="form-row">
+          <label for="mca-email">Email</label>
+          <input type="email" id="mca-email" name="email" required>
+        </div>
+        <div class="form-row">
+          <label for="mca-asunto">Asunto</label>
+          <input type="text" id="mca-asunto" name="asunto" data-subject-field readonly>
+        </div>
+        <div class="form-row">
+          <label for="mca-mensaje">Mensaje</label>
+          <textarea id="mca-mensaje" name="mensaje" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="cta-btn cta-btn-primary">Enviar <span class="btn-arrow">→</span></button>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/modals.js"></script>
+</body>
+</html>

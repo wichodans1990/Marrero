@@ -1,0 +1,77 @@
+/* ══════════════════════════════════════════════════════════════
+   MARRERO PRODUCTIONS — ANIMATIONS.CSS
+   Keyframes y animaciones globales, compartidas por index.html y
+   las páginas secundarias (pages/servicios.html, artistas.html,
+   portafolio.html).
+
+   Nota: las animaciones ya usadas dentro del propio index.html
+   (spin, fadeInUp, scrollPulse, whatsappPulse) viven en styles.css
+   y no se duplican aquí. Este archivo añade las que solo usan los
+   componentes nuevos de las páginas secundarias.
+══════════════════════════════════════════════════════════════ */
+
+/* Revelado de tarjetas en grids (artistas, servicios, portafolio) */
+@keyframes cardFadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.anim-card {
+  opacity: 0;
+  animation: cardFadeUp 0.6s ease forwards;
+}
+
+/* Aparición escalonada del breadcrumb + hero pequeño */
+@keyframes breadcrumbIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.breadcrumb {
+  animation: breadcrumbIn 0.5s ease both;
+}
+
+/* Pulso sutil en los iconos de sub-servicios al hacer hover */
+@keyframes iconNudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+.sub-service-item:hover .sub-service-icon {
+  animation: iconNudge 0.5s ease;
+}
+
+/* Aparición de los pasos del proceso de representación (1→2→3→4) */
+@keyframes stepReveal {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.process-step {
+  opacity: 0;
+  animation: stepReveal 0.5s ease forwards;
+}
+
+/* Transición suave al cambiar de foto en el lightbox con flechas prev/next */
+@keyframes lightboxSwap {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox-media img,
+.lightbox-media video {
+  animation: lightboxSwap 0.3s ease;
+}
+
+/* Respeto a preferencias de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .anim-card,
+  .breadcrumb,
+  .process-step,
+  .lightbox-media img,
+  .lightbox-media video {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

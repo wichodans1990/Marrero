@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio — Marrero Productions</title>
+  <meta name="description" content="Explora videoclips, entrevistas, eventos, fotografía y podcast producidos por Marrero Productions.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../css/animations.css">
+  <link rel="stylesheet" href="../css/modals.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="site-header scrolled" id="site-header">
+    <div class="header-inner">
+      <a href="../index.html#hero" class="logo-link" aria-label="Marrero Productions - Inicio">
+        <span class="logo-monogram" aria-hidden="true">MP</span>
+        <div class="logo-container">
+          <img src="../assets/logo.png" alt="Marrero Productions" class="logo-img"
+               onerror="this.remove(); this.nextElementSibling.style.display='flex';">
+          <div class="logo-text-fallback" style="display:none;">
+            <span class="logo-marrero">MARRERO</span>
+            <span class="logo-productions">PRODUCTIONS</span>
+          </div>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="../index.html#hero" class="nav-link">Inicio</a></li>
+          <li class="nav-item"><a href="servicios.html" class="nav-link">Servicios</a></li>
+          <li class="nav-item"><a href="../index.html#marca-show" class="nav-link">Marrero Show</a></li>
+          <li class="nav-item"><a href="../index.html#marca-news" class="nav-link">Marrero News</a></li>
+          <li class="nav-item"><a href="artistas.html" class="nav-link">Artistas</a></li>
+          <li class="nav-item"><a href="portafolio.html" class="nav-link nav-link-cta">Portafolio</a></li>
+          <li class="nav-item"><a href="../index.html#contacto" class="nav-link nav-link-cta">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO PEQUEÑO
+  ══════════════════════════════════════ -->
+  <section class="hero-small">
+    <div class="hero-small-inner">
+      <nav class="breadcrumb" aria-label="Miga de pan">
+        <a href="../index.html#hero">Inicio</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Portafolio</span>
+      </nav>
+      <h1 class="hero-small-title">Portafolio</h1>
+      <p class="hero-small-subtitle">Historias que hablan por sí solas</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FILTROS STICKY
+  ══════════════════════════════════════ -->
+  <div class="portfolio-filters-sticky">
+    <div class="section-inner">
+      <div class="portfolio-filters" role="tablist" aria-label="Filtrar portafolio por categoría">
+        <button class="filter-btn is-active" type="button" data-filter="todos" role="tab" aria-selected="true">Todo</button>
+        <button class="filter-btn" type="button" data-filter="videoclips" role="tab" aria-selected="false">Videoclips</button>
+        <button class="filter-btn" type="button" data-filter="entrevistas" role="tab" aria-selected="false">Entrevistas</button>
+        <button class="filter-btn" type="button" data-filter="eventos" role="tab" aria-selected="false">Eventos</button>
+        <button class="filter-btn" type="button" data-filter="fotografia" role="tab" aria-selected="false">Fotografía</button>
+        <button class="filter-btn" type="button" data-filter="podcast" role="tab" aria-selected="false">Podcast</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       GRID DEL PORTAFOLIO
+  ══════════════════════════════════════ -->
+  <section class="content-section section-dark">
+    <div class="section-inner">
+      <div class="portfolio-grid" id="portfolio-full-grid" data-lightbox-group aria-live="polite">
+
+        <div class="portfolio-item" data-category="videoclips" data-type="video" data-lightbox-item
+             data-src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+             role="img" aria-label="Videoclip — Flor">
+          <video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" muted loop autoplay playsinline preload="metadata"></video>
+          <div class="portfolio-item-overlay"><span class="portfolio-play">&#9654;</span><span>Videoclip</span></div>
+        </div>
+
+        <div class="portfolio-item" data-category="entrevistas" data-type="image" data-lightbox-item
+             data-src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1600&h=900&fit=crop"
+             role="img" aria-label="Entrevista en Marrero Show">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&h=340&fit=crop" alt="Entrevista" loading="lazy">
+          <div class="portfolio-item-overlay"><span>Entrevista</span></div>
+        </div>
+
+        <div class="portfolio-item" data-category="eventos" data-type="image" data-lightbox-item
+             data-src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1600&h=900&fit=crop"
+             role="img" aria-label="Cobertura de evento en vivo">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=600&h=340&fit=crop" alt="Evento en vivo" loading="lazy">
+          <div class="portfolio-item-overlay"><span>Evento en vivo</span></div>
+        </div>
+
+        <div class="portfolio-item" data-category="fotografia" data-type="image" data-lightbox-item
+             data-src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1600&h=900&fit=crop"
+             role="img" aria-label="Sesión fotográfica de artista">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=340&fit=crop" alt="Sesión fotográfica" loading="lazy">
+          <div class="portfolio-item-overlay"><span>Sesión fotográfica</span></div>
+        </div>
+
+        <div class="portfolio-item" data-category="podcast" data-type="image" data-lightbox-item
+             data-src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=1600&h=900&fit=crop"
+             role="img" aria-label="Grabación de podcast">
+          <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=600&h=340&fit=crop" alt="Podcast" loading="lazy">
+          <div class="portfolio-item-overlay"><span>Podcast</span></div>
+        </div>
+
+        <div class="portfolio-item" data-category="videoclips" data-type="image" data-lightbox-item
+             data-src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=1600&h=900&fit=crop"
+             role="img" aria-label="Rodaje de videoclip">
+          <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?w=600&h=340&fit=crop" alt="Rodaje" loading="lazy">
+          <div class="portfolio-item-overlay"><span>Rodaje</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="site-footer" id="footer">
+    <div class="footer-top">
+      <div class="footer-inner">
+        <div class="footer-col footer-brand">
+          <div class="footer-logo">
+            <span class="footer-logo-marrero">MARRERO</span>
+            <span class="footer-logo-productions">PRODUCTIONS</span>
+          </div>
+          <p class="footer-tagline">
+            Producción · Representación · Medios Digitales.<br>
+            Creamos contenido, impulsamos artistas y conectamos historias.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Servicios</h3>
+          <ul class="footer-links">
+            <li><a href="servicios.html#serv-produccion">Producción Audiovisual</a></li>
+            <li><a href="servicios.html#serv-fotografia">Fotografía</a></li>
+            <li><a href="servicios.html#serv-podcast">Podcast &amp; Contenido</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Marrero</h3>
+          <ul class="footer-links">
+            <li><a href="artistas.html">Talentos</a></li>
+            <li><a href="portafolio.html">Portafolio</a></li>
+            <li><a href="../index.html#nosotros">Quiénes somos</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Contacto</h3>
+          <address class="footer-contact">
+            <p>Madrid, España</p>
+            <p>+34 600 000 000</p>
+            <p>info@marreroproductions.com</p>
+          </address>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-inner footer-bottom-inner">
+        <p class="footer-copy">&copy; <span id="year"></span> Marrero Productions. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/34600000000" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A8 8 0 003.9 16.2L3 21l4.9-1a8 8 0 008.7-1A8 8 0 0017.6 6.3zM12 18.5a6.4 6.4 0 01-3.3-.9l-.2-.1-2.5.6.6-2.4-.2-.3a6.5 6.5 0 113.6 3.1zm3.6-4.9c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.4.1l-.6.7c-.1.1-.2.2-.4.1-1.1-.4-1.8-1.1-2.4-2.1-.1-.2 0-.3.1-.4l.5-.6c.1-.1.1-.3 0-.4l-.5-1.3c-.1-.3-.3-.3-.4-.3h-.4c-.1 0-.3 0-.5.2-.2.2-.7.7-.7 1.6 0 .9.6 1.8.7 1.9.1.1 1.4 2.2 3.4 3 2 .8 2 .5 2.4.5.3 0 1-.4 1.2-.8.2-.4.2-.7.1-.8z"/></svg>
+  </a>
+
+  <!-- Modal: Lightbox con navegación prev/next -->
+  <div class="modal-overlay" id="modal-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" hidden>
+    <div class="modal-content modal-content-lightbox">
+      <button class="modal-close" type="button" data-modal-close aria-label="Cerrar">&times;</button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="Anterior">&#8249;</button>
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="Siguiente">&#8250;</button>
+    </div>
+  </div>
+
+  <script src="../js/drive-gallery.js"></script>
+  <script src="../js/modals.js"></script>
+  <script>
+    // ══ Filtro de categorías (mismo comportamiento que en index.html) ══
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const categoria = btn.dataset.filter;
+
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+
+        document.querySelectorAll("#portfolio-full-grid .portfolio-item").forEach(item => {
+          const coincide = categoria === "todos" || item.dataset.category === categoria;
+          item.style.display = coincide ? "" : "none";
+        });
+      });
+    });
+
+    // ══ NUEVA FUNCIONALIDAD: CARGA DE CATEGORÍAS DESDE DRIVE ══
+    // Sustituye estos IDs por los reales de cada subcarpeta en Google Drive
+    // para complementar los ítems de muestra ya presentes en el grid.
+    const API_KEY_PORTAFOLIO = "AIzaSyDfnETV2SHde32Tp8eqxP-i6SwCZHXrnT0";
+    const SUBCARPETAS_DRIVE = {
+      videoclips:  "ID_SUBCARPETA_VIDEOCLIPS",
+      entrevistas: "ID_SUBCARPETA_ENTREVISTAS",
+      eventos:     "ID_SUBCARPETA_EVENTOS",
+      fotografia:  "ID_SUBCARPETA_FOTOGRAFIA",
+      podcast:     "ID_SUBCARPETA_PODCAST",
+    };
+
+    if (window.MarreroDrive) {
+      const grid = document.getElementById("portfolio-full-grid");
+      Object.entries(SUBCARPETAS_DRIVE).forEach(([categoria, folderId]) => {
+        if (folderId.startsWith("ID_SUBCARPETA")) return; // aún no configurado
+        window.MarreroDrive.cargarCarpeta({ folderId, apiKey: API_KEY_PORTAFOLIO, targetGrid: grid, category: categoria });
+      });
+    }
+  </script>
+</body>
+</html>
