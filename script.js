@@ -145,7 +145,7 @@ function construirSlides(lista) {
           preload="none"
           playsinline
           muted
-          style="display:none;"
+          style="display:none; object-fit: contain !important;"
         ></video>
         <div class="slide-overlay" style="${desc ? "" : "min-height:0;padding:1rem 2rem;"}">
           <span class="type-badge">▶ Video</span>
@@ -160,6 +160,7 @@ function construirSlides(lista) {
           data-src="${imgUrl}"
           data-fallback="${mediaUrl}"
           alt="${archivo.name}"
+          style="object-fit: contain !important;"
         >
         ${desc ? `<div class="slide-overlay"><p class="slide-desc">${desc}</p></div>` : ""}`;
     }
