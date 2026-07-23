@@ -516,7 +516,7 @@ ul { list-style: none; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; 
   /* center center es el foco por defecto; cambia a "top center"
      si tus imágenes tienen el sujeto en la parte superior */
   object-position: center center;
@@ -532,7 +532,7 @@ ul { list-style: none; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; 
   object-position: center center;
   display: block;
 }
